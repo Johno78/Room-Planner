@@ -164,7 +164,9 @@ function clean(p){p=p||{};const rooms=arr(p.rooms).map(r=>({id:ident(r.id),name:
 const KEY='roomplanner.v1';let store={cur:'',units:'m',plans:[]};
 function load(s){store.units=['cm','m','ft'].includes(s.units)?s.units:'m';store.plans=arr(s.plans).map(clean);store.cur=s.cur;store.example=s.example}
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)load(s)}catch(e){}
-if(!store.plans.length)store.plans=[example()];
+const bare=p=>JSON.stringify(clean(p),(k,v)=>k==='id'||k==='room'?undefined:v);
+/* start blank; an untouched example saved by the first version is swapped for a blank plan too */
+if(!store.plans.length||(store.plans.length===1&&bare(store.plans[0])===bare(example())))store.plans=[blank()];
 let P=store.plans.find(p=>p.id===store.cur)||store.plans[0];store.cur=P.id;
 let sel=null,mode='sel',tab='items',view={x:0,y:0,s:1},draft=[],hover=null,drag=null,undo=[],redo=[],last=JSON.stringify(P),three=null,is3=false,newW=400,newD=300,q='',saveOk=true;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));saveOk=true}catch(e){saveOk=false}}
@@ -380,7 +382,7 @@ function inspector(){const o=find(sel),n=$('insp');n.hidden=!o;if(!o)return;let 
 function sideName(r,i){const n=edge(r,i).n;return Math.abs(n[1])>.9?(n[1]<0?', top':', bottom'):Math.abs(n[0])>.9?(n[0]<0?', left':', right'):''}
 function pane(){let h='';
  if(tab==='items'){const f=CAT.filter(c=>(c.name+' '+c.g).toLowerCase().includes(q.toLowerCase()));h=field('q','Find furniture',q,'type="search" autocomplete="off"')+'<div id="cat">'+catHtml(f)+'</div>'}
- if(tab==='rooms')h=`<h2>Add a room</h2><div class="g2">${field('nw','Width, '+un(),fmt(newW,1))}${field('nd','Length, '+un(),fmt(newD,1))}</div><div class="g2" style="margin-top:8px"><button class="go" data-a="addr">Rectangle</button><button class="go" data-a="addl">L-shape</button></div><button data-a="drawr" style="width:100%;margin-top:8px">Draw the walls yourself</button><h3>Ready-made rooms</h3><div class="g2">${Object.keys(TPL).map(k=>`<button data-tpl="${k}">${k}</button>`).join('')}</div>${P.rooms.length?`<h3>In this plan</h3>${P.rooms.map(r=>`<button class="item" data-pick="room" data-id="${r.id}"><span>${esc(r.name)}</span><span>${fArea(r)}</span></button>`).join('')}`:''}`;
+ if(tab==='rooms')h=`<h2>Add a room</h2><div class="g2">${field('nw','Width, '+un(),fmt(newW,1))}${field('nd','Length, '+un(),fmt(newD,1))}</div><div class="g2" style="margin-top:8px"><button class="go" data-a="addr">Rectangle</button><button class="go" data-a="addl">L-shape</button></div><button data-a="drawr" style="width:100%;margin-top:8px">Draw the walls yourself</button><h3>Ready-made rooms</h3><div class="g2">${Object.keys(TPL).map(k=>`<button data-tpl="${k}">${k}</button>`).join('')}</div>${P.rooms.length?`<h3>In this plan</h3>${P.rooms.map(r=>`<button class="item" data-pick="room" data-id="${r.id}"><span>${esc(r.name)}</span><span>${fArea(r)}</span></button>`).join('')}`:'<button data-a="example" style="width:100%;margin-top:18px">Show me a furnished example</button>'}`;
  if(tab==='opens')h=P.rooms.length?`<h2>Doors and windows</h2><p class="dim">Tap one to add it, then drag it along the walls.</p><div class="tiles">${OP.map(o=>`<button class="tile" data-op="${o.k}"><b>${o.name}</b><small>${fmt(o.w)}</small></button>`).join('')}</div>`:'<p>Add a room first, then you can put doors and windows in its walls.</p>';
  if(tab==='list'){const g=grouped(),bad=P.items.filter(problem);h=`<h2>${P.items.length} ${P.items.length===1?'piece':'pieces'} of furniture</h2>${bad.length?`<p class="warn">${bad.length} to check</p>${bad.map(o=>`<button class="item" data-pick="item" data-id="${o.id}"><span>${esc(o.name)}</span><span class="warn">${esc(problem(o))}</span></button>`).join('')}<h3>Everything</h3>`:''}${g.map(o=>`<button class="item" data-pick="item" data-id="${o.id}"><span>${o.n>1?o.n+' × ':''}${esc(o.name)}</span><span>${fmt(o.w)} × ${fmt(o.d)}</span></button>`).join('')||'<p class="dim">Nothing added yet.</p>'}`}
  $('pane').innerHTML=h}
@@ -399,6 +401,7 @@ $('side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  switch(d.a){case'rot':turn(90);break;case'dup':dup();break;case'del':del();break;case'flip':o.flip^=1;commit();break;case'out':o.out^=1;commit();break;case'cleart':P.tapes=[];sel=null;commit();break;
  case'addr':addRoom(rect(0,0,newW,newD),'Room '+(P.rooms.length+1));fit();commit();break;
  case'addl':{const a=newW,c=newD,x=rnd(a*.55),y=rnd(c*.55);addRoom([[0,0],[a,0],[a,y],[x,y],[x,c],[0,c]],'Room '+(P.rooms.length+1));fit();commit();break}
+ case'example':{const p=example();store.plans.push(p);open(p.id);break}
  case'drawr':if(is3)view3(false);setMode('draw')}});
 $('side').addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('cat').innerHTML=catHtml(CAT.filter(c=>(c.name+' '+c.g).toLowerCase().includes(q.toLowerCase())))}});
 $('side').addEventListener('change',e=>{const i=e.target,o=find(sel),v=parse(i.value),good=v>=(i.id==='ie'||i.id==='opos'?0:2)&&v<=5000;
@@ -522,7 +525,7 @@ let W0=0;const ro=new ResizeObserver(()=>{const w=svg.clientWidth;if(!w)return;i
 const th=()=>{render();if(is3)build3()};const mo=new MutationObserver(th);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',th);
 function shared(){const m=location.hash.match(/^#p=([\w-]+)$/);if(!m)return;try{importPlan(dec(m[1]))}catch(e){flash('That share link is damaged')}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 const hot=window.claude&&claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>store);
-function start(s){if(s&&s.plans){load(s);if(store.plans.length)P=store.plans.find(p=>p.id===store.cur)||store.plans[0];last=JSON.stringify(P)}fit();refresh();shared()}
+function start(s){if(!P.rooms.length)tab='rooms';if(s&&s.plans){load(s);if(store.plans.length)P=store.plans.find(p=>p.id===store.cur)||store.plans[0];last=JSON.stringify(P)}fit();refresh();shared()}
 hot&&hot.ready?hot.ready(start):start();addEventListener('hashchange',shared);
 }
 </script>
