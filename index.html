@@ -130,23 +130,25 @@ const framed=window.top!==window;
 
 /* ---------- catalogue: key, name, group, width, depth, height, shape, colour, height off floor (cm) ---------- */
 const CAT=[
-['sofa3','3-seat sofa','Living room',210,90,85,'sofa','#6f8fa8'],['sofa2','2-seat sofa','Living room',160,90,85,'sofa','#6f8fa8'],['corner','Corner sofa','Living room',250,220,85,'corner','#8a8580'],['arm','Armchair','Living room',85,85,90,'sofa','#d08a4e'],['foot','Footstool','Living room',60,45,42,'soft','#d08a4e'],['coffee','Coffee table','Living room',110,60,42,'table','#b98a57'],['cofr','Round coffee table','Living room',80,80,42,'round','#b98a57'],['side','Side table','Living room',45,45,55,'table','#b98a57'],['tvu','TV unit','Living room',160,40,50,'drawers','#8d6a45'],['tv','Wall TV, 55 inch','Living room',123,8,71,'tv','#26262a',95],['book','Bookcase','Living room',80,28,200,'shelf','#b98a57'],['fire','Fireplace','Living room',130,35,115,'fire','#cfcac0'],['rug','Rug','Living room',230,160,1,'rug','#c7604b'],['rugr','Round rug','Living room',160,160,1,'rugr','#7fa3a0'],['lamp','Floor lamp','Living room',35,35,155,'lamp','#f0cf6a'],['plant','Plant','Living room',45,45,110,'plant','#4f8a4b'],['piano','Upright piano','Living room',150,60,125,'piano','#3a2a22'],
+['sofa3','3-seat sofa','Living room',210,90,85,'sofa','#6f8fa8'],['sofa2','2-seat sofa','Living room',160,90,85,'sofa','#6f8fa8'],['corner','Corner sofa, left hand','Living room',250,220,85,'corner','#8a8580',0,0],['cornerr','Corner sofa, right hand','Living room',250,220,85,'corner','#8a8580',0,1],['arm','Armchair','Living room',85,85,90,'sofa','#d08a4e'],['foot','Footstool','Living room',60,45,42,'soft','#d08a4e'],['coffee','Coffee table','Living room',110,60,42,'table','#b98a57'],['cofr','Round coffee table','Living room',80,80,42,'round','#b98a57'],['side','Side table','Living room',45,45,55,'table','#b98a57'],['tvu','TV unit','Living room',160,40,50,'drawers','#8d6a45'],['tv','Wall TV, 55 inch','Living room',123,8,71,'tv','#26262a',95],['book','Bookcase','Living room',80,28,200,'shelf','#b98a57'],['fire','Fireplace','Living room',130,35,115,'fire','#cfcac0'],['rug','Rug','Living room',230,160,1,'rug','#c7604b'],['rugr','Round rug','Living room',160,160,1,'rugr','#7fa3a0'],['lamp','Floor lamp','Living room',35,35,155,'lamp','#f0cf6a'],['plant','Plant','Living room',45,45,110,'plant','#4f8a4b'],['piano','Upright piano','Living room',150,60,125,'piano','#3a2a22'],
 ['single','Single bed','Bedroom',90,190,55,'bed1','#88a3c4'],['sdouble','Small double bed','Bedroom',120,190,55,'bed','#88a3c4'],['double','Double bed','Bedroom',135,190,55,'bed','#88a3c4'],['king','King size bed','Bedroom',150,200,55,'bed','#88a3c4'],['sking','Super king bed','Bedroom',180,200,55,'bed','#88a3c4'],['bunk','Bunk bed','Bedroom',98,200,165,'bunk','#88a3c4'],['cot','Cot','Bedroom',70,132,90,'bed1','#efe6d2'],['bside','Bedside table','Bedroom',45,40,55,'drawers','#b98a57'],['drawers','Chest of drawers','Bedroom',80,48,95,'drawers','#b98a57'],['ward2','Double wardrobe','Bedroom',100,60,200,'ward','#d8cbb4'],['ward3','Triple wardrobe','Bedroom',150,60,200,'ward','#d8cbb4'],['dress','Dressing table','Bedroom',110,45,76,'table','#d8cbb4'],
 ['din4','Table with 4 chairs','Dining',120,170,75,'dine4','#b98a57'],['din6','Table with 6 chairs','Dining',180,180,75,'dine6','#b98a57'],['dinr','Round table, 4 chairs','Dining',190,190,75,'diner','#b98a57'],['dtab','Dining table','Dining',160,90,75,'table','#b98a57'],['chair','Dining chair','Dining',45,50,90,'chair','#a5764a'],['stool','Bar stool','Dining',40,40,75,'round','#a5764a'],['sideb','Sideboard','Dining',160,45,80,'drawers','#8d6a45'],
 ['base','Base unit','Kitchen',60,60,90,'base','#e9e5da'],['base1','Base unit, 1 m','Kitchen',100,60,90,'base','#e9e5da'],['wallu','Wall cupboard','Kitchen',60,33,70,'wallu','#e9e5da',145],['ksink','Kitchen sink','Kitchen',100,60,90,'ksink','#e9e5da'],['cook','Cooker','Kitchen',60,60,90,'cook','#d5d5d5'],['range','Range cooker','Kitchen',90,60,90,'cook','#454545'],['fridge','Fridge freezer','Kitchen',60,65,180,'fridge','#dfe3e5'],['usf','American fridge','Kitchen',91,73,178,'fridge','#c4c9cc'],['wash','Washing machine','Kitchen',60,60,85,'wash','#f2f2f2'],['dish','Dishwasher','Kitchen',60,60,85,'fridge','#f2f2f2'],['island','Island','Kitchen',180,90,90,'base','#e9e5da'],
 ['bath','Bath','Bathroom',170,70,55,'bath','#fbfbfb'],['shower','Shower','Bathroom',90,90,200,'shower','#dcebf0'],['wc','Toilet','Bathroom',38,68,78,'wc','#fbfbfb'],['basin','Basin','Bathroom',55,45,85,'basin','#fbfbfb'],['vanity','Vanity unit','Bathroom',80,46,85,'basin','#d8cbb4'],['towel','Towel radiator','Bathroom',50,10,120,'rad','#cfd3d6',40],
 ['desk','Desk','Office',140,70,74,'desk','#b98a57'],['cdesk','Corner desk','Office',160,120,74,'ldesk','#b98a57'],['ochair','Office chair','Office',62,62,100,'ochair','#3d4046'],['file','Filing cabinet','Office',47,62,102,'drawers','#9da4a8'],
 ['radi','Radiator','Fixtures',100,10,60,'rad','#f4f4f4',15],['stairs','Stairs','Fixtures',85,300,240,'stairs','#d9c19a'],['boxi','Custom box','Fixtures',100,50,80,'box','#b9b5aa'],['pillar','Column or pipe box','Fixtures',30,30,240,'box','#dedbd2']
-].map(a=>({k:a[0],name:a[1],g:a[2],w:a[3],d:a[4],h:a[5],s:a[6],c:a[7],e:a[8]||0}));
+].map(a=>({k:a[0],name:a[1],g:a[2],w:a[3],d:a[4],h:a[5],s:a[6],c:a[7],e:a[8]||0,m:a[9]||0}));
 const cat=k=>CAT.find(c=>c.k===k)||CAT.find(c=>c.k==='boxi');
-const FLAT=new Set(['rug','rugr']);
+const FLAT=new Set(['rug','rugr']),ELL=new Set(['corner','ldesk']),HAND=new Set(['corner','ldesk','ksink','bath']);
+/* L-shaped pieces: t is how deep each arm is, m=1 mirrors the piece (right hand) */
+const arm=o=>Math.max(10,Math.min(o.t||(cat(o.k).s==='corner'?90:60),o.w-20,o.d-20));
 const FLOORS=[['oak','Oak boards','wood','#dcb882','#c09a62'],['walnut','Dark boards','wood','#9a6b47','#7b5234'],['grey','Grey boards','wood','#c6c1b8','#a5a097'],['herr','Parquet','parq','#d3a669','#b98a4d'],['tilew','White tile','tile','#f7f6f2','#cbc8bf'],['tileg','Slate tile','tile','#8b9094','#6e7377'],['chk','Check tile','check','#f4f1e8','#4a4a48'],['carb','Beige carpet','plain','#e2d6c2','#d3c5ad'],['carg','Grey carpet','plain','#cfd0d0','#bdbebe'],['cars','Blue carpet','plain','#a9c0d1','#95afc3'],['white','White','plain','#ffffff','#f0f0f0'],['patio','Paving','tile','#d9cfbd','#b5a88f']].map(f=>({k:f[0],name:f[1],t:f[2],a:f[3],b:f[4]}));
 const floor=k=>FLOORS.find(f=>f.k===k)||FLOORS[0];
 const OP=[['door','Door',76,0,204],['ddoor','Double doors',150,0,204],['patio','Sliding doors',200,0,210],['gap','Open doorway',90,0,210],['window','Window',120,90,210],['swin','Small window',60,120,210],['fwin','Tall window',90,10,215]].map(o=>({k:o[0],name:o[1],w:o[2],lo:o[3],hi:o[4]}));
 const op=k=>OP.find(o=>o.k===k)||OP[0],isWin=k=>/win/.test(k);
 
 /* ---------- state ---------- */
-const mk=(k,x,y,a=0,o={})=>{const c=cat(k);return{id:uid(),k:c.k,name:c.name,x,y,w:c.w,d:c.d,h:c.h,e:c.e,a,c:c.c,...o}};
+const mk=(k,x,y,a=0,o={})=>{const c=cat(k);return{id:uid(),k:c.k,name:c.name,x,y,w:c.w,d:c.d,h:c.h,e:c.e,a,c:c.c,m:c.m,t:0,...o}};
 const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
 const blank=n=>({id:uid(),name:n||'My room',rooms:[],opens:[],items:[],tapes:[]});
 function example(){const p=blank('Example flat');
@@ -159,7 +161,7 @@ const hex=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d,ident=v=>/^[a-z0-9]{1,12}$/i.test
 function clean(p){p=p||{};const rooms=arr(p.rooms).map(r=>({id:ident(r.id),name:str(r.name,'Room'),floor:floor(r.floor).k,pts:arr(r.pts).map(q=>[num(q&&q[0],0,-1e5,1e5),num(q&&q[1],0,-1e5,1e5)])})).filter(r=>r.pts.length>2);
  return{id:ident(p.id),name:str(p.name,'My room'),rooms,
  opens:arr(p.opens).map(o=>({id:ident(o.id),k:op(o.k).k,room:String(o.room),edge:num(o.edge,0,0,999)|0,pos:num(o.pos,0,0,1e5),w:num(o.w,80,20,1000),flip:o.flip?1:0,out:o.out?1:0})).filter(o=>rooms.some(r=>r.id===o.room&&o.edge<r.pts.length)),
- items:arr(p.items).map(i=>{const c=cat(i.k);return{id:ident(i.id),k:c.k,name:str(i.name,c.name),x:num(i.x,0,-1e5,1e5),y:num(i.y,0,-1e5,1e5),w:num(i.w,c.w,2,2000),d:num(i.d,c.d,2,2000),h:num(i.h,c.h,1,500),e:num(i.e,c.e,0,400),a:num(i.a,0,-3600,3600),c:hex(i.c,c.c)}}),
+ items:arr(p.items).map(i=>{const c=cat(i.k);return{id:ident(i.id),k:c.k,name:str(i.name,c.name),x:num(i.x,0,-1e5,1e5),y:num(i.y,0,-1e5,1e5),w:num(i.w,c.w,2,2000),d:num(i.d,c.d,2,2000),h:num(i.h,c.h,1,500),e:num(i.e,c.e,0,400),a:num(i.a,0,-3600,3600),c:hex(i.c,c.c),m:i.m===undefined?c.m:i.m?1:0,t:num(i.t,0,0,1000)}}),
  tapes:arr(p.tapes).map(t=>({id:ident(t.id),a:[num(t.a&&t.a[0],0,-1e5,1e5),num(t.a&&t.a[1],0,-1e5,1e5)],b:[num(t.b&&t.b[0],0,-1e5,1e5),num(t.b&&t.b[1],0,-1e5,1e5)]}))}}
 const KEY='roomplanner.v1';let store={cur:'',units:'m',plans:[]};
 function load(s){store.units=['cm','m','ft'].includes(s.units)?s.units:'m';store.plans=arr(s.plans).map(clean);store.cur=s.cur;store.example=s.example}
@@ -194,26 +196,29 @@ const hyp=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
 function edge(r,i){const a=r.pts[i],b=r.pts[(i+1)%r.pts.length],l=hyp(a,b)||1,u=[(b[0]-a[0])/l,(b[1]-a[1])/l],s=area(r)>0?1:-1;return{a,b,l,u,n:[u[1]*s,-u[0]*s]}}
 function inside(p,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const corners=(o,g=0)=>{const t=o.a*Math.PI/180,c=Math.cos(t),s=Math.sin(t),w=o.w/2-g,d=o.d/2-g;return[[-w,-d],[w,-d],[w,d],[-w,d]].map(([x,y])=>[o.x+x*c-y*s,o.y+x*s+y*c])};
+function parts(o,g=0){if(!ELL.has(cat(o.k).s))return[corners(o,g)];const t=o.a*Math.PI/180,C=Math.cos(t),S=Math.sin(t),q=arm(o),w=o.w/2,d=o.d/2,f=o.m?-1:1;return[[-w,-d,w,-d+q],[-w,-d,-w+q,d]].map(([a,b,c,e])=>[[a+g,b+g],[c-g,b+g],[c-g,e-g],[a+g,e-g]].map(([x,y])=>{x*=f;return[o.x+x*C-y*S,o.y+x*S+y*C]}))}
+const hits=(A,B)=>A.some(a=>B.some(b=>sat(a,b)));
 function sat(A,B){for(const Q of[A,B])for(let i=0;i<Q.length;i++){const a=Q[i],b=Q[(i+1)%Q.length],n=[b[1]-a[1],a[0]-b[0]],pr=S=>S.map(p=>p[0]*n[0]+p[1]*n[1]),x=pr(A),y=pr(B);if(Math.max(...x)<=Math.min(...y)||Math.max(...y)<=Math.min(...x))return false}return true}
 function swing(o){const r=P.rooms.find(r=>r.id===o.room);if(!r||!/door$/.test(o.k))return null;const e=edge(r,o.edge),dp=o.k==='ddoor'?o.w/2:o.w,s=o.out?1:-1,b=o.out?T:0,at=(t,n)=>[e.a[0]+e.u[0]*t+e.n[0]*n,e.a[1]+e.u[1]*t+e.n[1]*n];return[at(o.pos,b),at(o.pos+o.w,b),at(o.pos+o.w,b+s*dp),at(o.pos,b+s*dp)]}
 const cross=(a,b,c,d)=>{const f=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return f(a,b,c)*f(a,b,d)<0&&f(c,d,a)*f(c,d,b)<0};
-function problem(o){if(FLAT.has(cat(o.k).s))return'';const c=corners(o,1);
+function problem(o){if(FLAT.has(cat(o.k).s))return'';const c=parts(o,1);
  const room=P.rooms.find(r=>inside([o.x,o.y],r.pts));
- if(P.rooms.length){if(!room)return'Outside the room';if(c.some(p=>!inside(p,room.pts))||c.some((p,i)=>room.pts.some((q,j)=>cross(p,c[(i+1)%4],q,room.pts[(j+1)%room.pts.length]))))return'Goes through a wall'}
- for(const i of P.items)if(i.id!==o.id&&!FLAT.has(cat(i.k).s)&&o.e<i.e+i.h&&i.e<o.e+o.h&&sat(c,corners(i,1)))return'Overlaps '+i.name;
- if(o.e<200)for(const d of P.opens){const z=swing(d);if(z&&sat(c,z))return'In the way of a door'}
+ if(P.rooms.length){if(!room)return'Outside the room';if(c.some(c=>c.some(p=>!inside(p,room.pts))||c.some((p,i)=>room.pts.some((q,j)=>cross(p,c[(i+1)%4],q,room.pts[(j+1)%room.pts.length])))))return'Goes through a wall'}
+ for(const i of P.items)if(i.id!==o.id&&!FLAT.has(cat(i.k).s)&&o.e<i.e+i.h&&i.e<o.e+o.h&&hits(c,parts(i,1)))return'Overlaps '+i.name;
+ if(o.e<200)for(const d of P.opens){const z=swing(d);if(z&&hits(c,[z]))return'In the way of a door'}
  return''}
 function bounds(){const q=[];P.rooms.forEach(r=>q.push(...r.pts));P.items.forEach(i=>q.push(...corners(i)));P.opens.forEach(o=>q.push(...(swing(o)||[])));if(!q.length)return[0,0,500,400];const x=q.map(p=>p[0]),y=q.map(p=>p[1]);return[Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]}
 
 /* ---------- plan symbols, drawn from above. Back of each piece is the top edge ---------- */
 function shade(c,f){const n=parseInt(c.slice(1),16),m=v=>Math.round(f<0?v*(1+f):v+(255-v)*f);return'#'+[n>>16,n>>8&255,n&255].map(v=>m(v).toString(16).padStart(2,'0')).join('')}
-function glyph(o){const w=o.w,d=o.d,c=o.c,s=cat(o.k).s,dk=shade(c,-.45),lt=shade(c,.3),L=-w/2,B=-d/2,k=`stroke="${dk}" stroke-width="1.5" stroke-linejoin="round"`;
+function glyph(o){return o.m?`<g transform="scale(-1 1)">${sym(o)}</g>`:sym(o)}
+function sym(o){const w=o.w,d=o.d,c=o.c,s=cat(o.k).s,dk=shade(c,-.45),lt=shade(c,.3),L=-w/2,B=-d/2,k=`stroke="${dk}" stroke-width="1.5" stroke-linejoin="round"`;
  const R=(x,y,a,b,r=2,f=c)=>`<rect x="${x}" y="${y}" width="${Math.max(a,.5)}" height="${Math.max(b,.5)}" rx="${r}" fill="${f}" ${k}/>`,E=(x,y,a,b,f=c)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${k}/>`,N=(...p)=>`<path d="${p.join(' ')}" fill="none" ${k}/>`;
  const seat=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})">${R(-21,-21,42,42,6,lt)}${R(-21,-23,42,8,3)}</g>`;
  const all=R(L,B,w,d);
  switch(s){
  case'sofa':{const a=Math.min(18,w*.16),n=w>190?3:w>120?2:1,iw=(w-2*a)/n;let g=R(L,B,w,d,8);for(let i=0;i<n;i++)g+=R(L+a+i*iw,B+22,iw,d-26,5,lt);return g}
- case'corner':{const t=Math.min(90,w*.45,d*.5);return`<path d="M${L} ${B}H${w/2}V${B+t}H${L+t}V${d/2}H${L}Z" fill="${c}" ${k}/>`+R(L+22,B+22,t-26,t-26,5,lt)+R(L+t-2,B+22,(w-t)/2-4,t-26,5,lt)+R(L+t+(w-t)/2-4,B+22,(w-t)/2-4,t-26,5,lt)+R(L+22,B+t-2,t-26,d-t-4,5,lt)}
+ case'corner':{const t=arm(o);return`<path d="M${L} ${B}H${w/2}V${B+t}H${L+t}V${d/2}H${L}Z" fill="${c}" ${k}/>`+R(L+22,B+22,t-26,t-26,5,lt)+R(L+t-2,B+22,(w-t)/2-4,t-26,5,lt)+R(L+t+(w-t)/2-4,B+22,(w-t)/2-4,t-26,5,lt)+R(L+22,B+t-2,t-26,d-t-4,5,lt)}
  case'soft':return R(L,B,w,d,8)+R(L+5,B+5,w-10,d-10,6,lt);
  case'round':return E(0,0,w/2,d/2)+E(0,0,w/2-4,d/2-4,lt);
  case'drawers':return all+N('M',L,d/2-5,'h',w)+N('M',-6,d/2-2,'h',12);
@@ -243,7 +248,7 @@ function glyph(o){const w=o.w,d=o.d,c=o.c,s=cat(o.k).s,dk=shade(c,-.45),lt=shade
  case'basin':return R(L,B,w,d,6)+E(0,d*.06,w*.36,d*.32,'#dff0f5')+N('M',0,B+3,'v',8);
  case'rad':return all+[...Array(Math.max(1,Math.floor(w/10)))].map((_,i)=>N('M',L+5+i*10,B,'v',d)).join('');
  case'desk':return all+R(-24,B+8,48,6,1,'#2f3136')+R(-20,B+d*.5,40,13,2,'#e8e8e8');
- case'ldesk':{const t=60;return`<path d="M${L} ${B}H${w/2}V${B+t}H${L+t}V${d/2}H${L}Z" fill="${c}" ${k}/>`+R(L+t,B+8,46,6,1,'#2f3136')}
+ case'ldesk':{const t=arm(o);return`<path d="M${L} ${B}H${w/2}V${B+t}H${L+t}V${d/2}H${L}Z" fill="${c}" ${k}/>`+R(L+t,B+8,46,6,1,'#2f3136')}
  case'ochair':return E(0,0,w/2,d/2,shade(c,.75))+R(-w*.33,-d*.28,w*.66,d*.62,8)+R(-w*.36,-d*.42,w*.72,10,5,lt);
  case'stairs':{const n=Math.max(2,Math.round(d/23));return all+[...Array(n-1)].map((_,i)=>N('M',L,B+d*(i+1)/n,'h',w)).join('')+N('M',0,d/2-10,'V',B+12,'m',-9,11,'l',9,-11,'l',9,11)}
  default:return all}}
@@ -280,7 +285,7 @@ function draw(c,z,ex){let g='<defs>'+[...new Set(P.rooms.map(r=>floor(r.floor).k
  g+=P.tapes.map(t=>tape(t,z,c,S&&S.id===t.id)).join('');return g}
 function tape(t,z,c,on){const m=[(t.a[0]+t.b[0])/2,(t.a[1]+t.b[1])/2],d=`M${t.a}L${t.b}`;return`<g data-t="tape" data-id="${t.id||''}" style="cursor:pointer"><path d="${d}" stroke="transparent" stroke-width="${22*z}"/><path d="${d}" stroke="#171612" stroke-width="${7*z}"/><path d="${d}" stroke="#ffd21f" stroke-width="${4.5*z}"/>${[t.a,t.b].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${5*z}" fill="${on?c.red:'#171612'}"/>`).join('')}${txt(m[0],m[1]-14*z,fmt(hyp(t.a,t.b)),z,{ink:'#171612'},{b:700,s:15,h:'#ffd21f'})}</g>`}
 /* clear distance from each side of a piece to the next thing */
-function gaps(o,z,c){const t=o.a*Math.PI/180,C=Math.cos(t),S=Math.sin(t),seg=[];const mine=P.rooms.filter(r=>inside([o.x,o.y],r.pts));mine.forEach(r=>r.pts.forEach((p,i)=>seg.push([p,r.pts[(i+1)%r.pts.length]])));P.items.forEach(i=>{if(i.id!==o.id&&!FLAT.has(cat(i.k).s)&&o.e<i.e+i.h&&i.e<o.e+o.h){const q=corners(i);q.forEach((p,j)=>seg.push([p,q[(j+1)%4]]))}});
+function gaps(o,z,c){const t=o.a*Math.PI/180,C=Math.cos(t),S=Math.sin(t),seg=[];const mine=P.rooms.filter(r=>inside([o.x,o.y],r.pts));mine.forEach(r=>r.pts.forEach((p,i)=>seg.push([p,r.pts[(i+1)%r.pts.length]])));P.items.forEach(i=>{if(i.id!==o.id&&!FLAT.has(cat(i.k).s)&&o.e<i.e+i.h&&i.e<o.e+o.h)parts(i).forEach(q=>q.forEach((p,j)=>seg.push([p,q[(j+1)%4]])))});
  return[[0,-1,o.d/2],[1,0,o.w/2],[0,1,o.d/2],[-1,0,o.w/2]].map(([x,y,h])=>{const dx=x*C-y*S,dy=x*S+y*C,p=[o.x+dx*h,o.y+dy*h];let b=1e9;for(const[a,e]of seg){const ex=e[0]-a[0],ey=e[1]-a[1],D=dx*ey-dy*ex;if(Math.abs(D)<1e-6)continue;const k=((a[0]-p[0])*ey-(a[1]-p[1])*ex)/D,u=((a[0]-p[0])*dy-(a[1]-p[1])*dx)/D;if(k>-.01&&u>=0&&u<=1)b=Math.min(b,k)}
   if(b>1e8||b<1)return'';const f=[p[0]+dx*b,p[1]+dy*b];return`<path d="M${p}L${f}" stroke="${c.red}" stroke-width="${1.5*z}" pointer-events="none"/>`+(b/z>34?txt((p[0]+f[0])/2,(p[1]+f[1])/2,fmt(b),z,{ink:'#cf2415'},{b:700,h:'#fff'}):'')}).join('')}
 const svg=$('plan');
@@ -304,7 +309,7 @@ const at=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left-view.x
 const right=o=>Math.abs(((o.a%90)+90)%90)<.01,rnd=v=>Math.round(v);
 function snapItem(o){if(!right(o)){o.x=rnd(o.x);o.y=rnd(o.y);return}const sw=Math.round(o.a/90)%2,hw=(sw?o.d:o.w)/2,hd=(sw?o.w:o.d)/2,X=[],Y=[],tol=9/view.s;
  P.rooms.forEach(r=>{if(!inside([o.x,o.y],r.pts))return;r.pts.forEach((a,i)=>{const b=r.pts[(i+1)%r.pts.length];if(Math.abs(a[0]-b[0])<.5)X.push(a[0]);if(Math.abs(a[1]-b[1])<.5)Y.push(a[1])})});
- P.items.forEach(i=>{if(i.id===o.id||FLAT.has(cat(i.k).s)||!right(i))return;const q=corners(i),x=q.map(p=>p[0]),y=q.map(p=>p[1]);if(Math.min(...y)<o.y+hd+30&&Math.max(...y)>o.y-hd-30)X.push(Math.min(...x),Math.max(...x));if(Math.min(...x)<o.x+hw+30&&Math.max(...x)>o.x-hw-30)Y.push(Math.min(...y),Math.max(...y))});
+ P.items.forEach(i=>{if(i.id===o.id||FLAT.has(cat(i.k).s)||!right(i))return;for(const q of parts(i)){const x=q.map(p=>p[0]),y=q.map(p=>p[1]);if(Math.min(...y)<o.y+hd+30&&Math.max(...y)>o.y-hd-30)X.push(Math.min(...x),Math.max(...x));if(Math.min(...x)<o.x+hw+30&&Math.max(...x)>o.x-hw-30)Y.push(Math.min(...y),Math.max(...y))}});
  const go=(v,h,L)=>{let b=tol,r=rnd(v);for(const l of L)for(const s of[-h,h]){const d=Math.abs(v+s-l);if(d<b){b=d;r=l-s}}return r};o.x=go(o.x,hw,X);o.y=go(o.y,hd,Y)}
 function snapPt(p,from){let q=[...p];const tol=12/view.s;for(const r of P.rooms)for(const v of r.pts)if(hyp(v,p)<tol)return[...v];
  if(from){const l=hyp(from,p),a=Math.atan2(p[1]-from[1],p[0]-from[0]),k=Math.round(a/(Math.PI/4))*Math.PI/4,L=Math.round(l/5)*5;if(Math.abs(a-k)<.13)q=[from[0]+Math.cos(k)*L,from[1]+Math.sin(k)*L];const f=draft[0];if(mode==='draw'&&draft.length>1){if(Math.abs(q[0]-f[0])<tol)q[0]=f[0];if(Math.abs(q[1]-f[1])<tol)q[1]=f[1]}}
@@ -368,13 +373,14 @@ function addItem(k,p){if(!p){const r=(sel&&sel.t==='room'&&find(sel))||P.rooms.f
 function addRoom(pts,n,f){let dx=0,dy=0;if(P.rooms.length){const v=P.rooms.flatMap(r=>r.pts);dx=Math.max(...v.map(p=>p[0]))+T;dy=Math.min(...v.map(p=>p[1]))}const r={id:uid(),name:n,floor:f||'oak',pts:pts.map(p=>[p[0]+dx,p[1]+dy])};P.rooms.push(r);sel={t:'room',id:r.id};return[r,dx,dy]}
 function del(){if(!sel)return;const k=lists[sel.t],id=sel.id;P[k]=P[k].filter(o=>o.id!==id);if(sel.t==='room')tidy();sel=null;commit()}
 function dup(){const o=find(sel);if(!o||sel.t!=='item')return;const n={...clone(o),id:uid(),x:o.x+20,y:o.y+20};P.items.push(n);sel={t:'item',id:n.id};commit()}
+function hand(o,m){if(!o||!HAND.has(cat(o.k).s)||o.m===m)return;o.m=m;o.name=o.name.replace(m?'left hand':'right hand',m?'right hand':'left hand');commit()}
 function turn(a){const o=find(sel);if(o&&sel.t==='item'){o.a=(o.a+a+360)%360;commit()}}
 
 /* ---------- side panel ---------- */
 const field=(id,l,v,x='')=>`<label for="${id}">${l}<input id="${id}" value="${esc(v)}" ${x}></label>`,un=()=>({cm:'cm',m:'m',ft:'ft in'}[U()]);
 function thumb(o){const m=Math.max(o.w,o.d*1.6)*1.08;return`<svg viewBox="${-m/2} ${-m/3.2} ${m} ${m/1.6}">${glyph(o)}</svg>`}
 function inspector(){const o=find(sel),n=$('insp');n.hidden=!o;if(!o)return;let h='';
- if(sel.t==='item'){const b=problem(o);h=`<h2>${esc(o.name)}</h2>${b?`<p class="warn">${esc(b)}</p>`:''}<div class="g3">${field('iw','Width, '+un(),fmt(o.w,1))}${field('id','Depth, '+un(),fmt(o.d,1))}${field('ih','Height, '+un(),fmt(o.h,1))}</div><div class="g3">${field('ia','Angle, °',o.a,'inputmode="numeric"')}${field('ie','Off floor',fmt(o.e,1))}${field('ic','Colour',o.c,'type="color"')}</div>${field('in','Name',o.name,'maxlength="60"')}<div class="g3" style="margin-top:8px"><button data-a="rot">Turn 90°</button><button data-a="dup">Copy</button><button data-a="del">Delete</button></div>`}
+ if(sel.t==='item'){const b=problem(o),k=cat(o.k).s,L=ELL.has(k);h=`<h2>${esc(o.name)}</h2>${b?`<p class="warn">${esc(b)}</p>`:''}<div class="g3">${field('iw','Width, '+un(),fmt(o.w,1))}${field('id',(L?'Side, ':'Depth, ')+un(),fmt(o.d,1))}${field('ih','Height, '+un(),fmt(o.h,1))}</div><div class="g3">${field('ia','Angle, °',o.a,'inputmode="numeric"')}${field('ie','Off floor',fmt(o.e,1))}${field('ic','Colour',o.c,'type="color"')}</div>${HAND.has(k)?`<div class="${L?'g3':'g2'}" style="align-items:end">${L?field('it','Depth, '+un(),fmt(arm(o),1)):''}<button data-hand="0" class="${o.m?'':'on'}" aria-pressed="${!o.m}">Left hand</button><button data-hand="1" class="${o.m?'on':''}" aria-pressed="${!!o.m}">Right hand</button></div>${L?'<p class="dim">Left or right is where the corner is as you face it. Width is along the back, side is the part that comes forward.</p>':''}`:''}${field('in','Name',o.name,'maxlength="60"')}<div class="g3" style="margin-top:8px"><button data-a="rot">Turn 90°</button><button data-a="dup">Copy</button><button data-a="del">Delete</button></div>`}
  if(sel.t==='open')h=`<h2>${op(o.k).name}</h2><div class="g2">${field('ow','Width, '+un(),fmt(o.w,1))}${field('opos','From corner, '+un(),fmt(o.pos,1))}</div><div class="row">${o.k==='door'?'<button data-a="flip">Swap hinge</button>':''}${/door$/.test(o.k)?`<button data-a="out">Open ${o.out?'inwards':'outwards'}</button>`:''}<button data-a="del">Delete</button></div><p class="dim" style="margin:8px 0 0">Drag it along any wall to move it.</p>`;
  if(sel.t==='tape')h=`<h2>Measured ${fmt(hyp(o.a,o.b))}</h2><div class="row"><button data-a="del">Delete</button><button data-a="cleart">Clear all measurements</button></div>`;
  if(sel.t==='room')h=`${field('rn','Room name',o.name,'maxlength="60"')}<h3>Wall lengths, ${un()}</h3><div class="g2">${o.pts.map((_,i)=>field('w'+i,'Wall '+(i+1)+sideName(o,i),fmt(edge(o,i).l,1),`data-wall="${i}"`)).join('')}</div><h3>Floor</h3><div class="g3">${FLOORS.map(f=>`<button class="sw ${f.k===o.floor?'on':''}" data-floor="${f.k}" title="${f.name}" aria-label="${f.name}"><svg viewBox="0 0 120 60" preserveAspectRatio="xMidYMid slice"><defs>${pattern(f,'s'+f.k)}</defs><rect width="120" height="60" fill="url(#s${f.k})"/></svg></button>`).join('')}</div><p class="dim">Drag a wall or corner to reshape. Double-tap a wall to add a corner, or a corner to remove it. Drag the room's name to move the whole room.</p><button data-a="del" style="width:100%">Delete room</button>`;
@@ -387,7 +393,7 @@ function pane(){let h='';
  if(tab==='list'){const g=grouped(),bad=P.items.filter(problem);h=`<h2>${P.items.length} ${P.items.length===1?'piece':'pieces'} of furniture</h2>${bad.length?`<p class="warn">${bad.length} to check</p>${bad.map(o=>`<button class="item" data-pick="item" data-id="${o.id}"><span>${esc(o.name)}</span><span class="warn">${esc(problem(o))}</span></button>`).join('')}<h3>Everything</h3>`:''}${g.map(o=>`<button class="item" data-pick="item" data-id="${o.id}"><span>${o.n>1?o.n+' × ':''}${esc(o.name)}</span><span>${fmt(o.w)} × ${fmt(o.d)}</span></button>`).join('')||'<p class="dim">Nothing added yet.</p>'}`}
  $('pane').innerHTML=h}
 function catHtml(f){return[...new Set(f.map(c=>c.g))].map(g=>`<h3>${g}</h3><div class="tiles">${f.filter(c=>c.g===g).map(c=>`<button class="tile" data-add="${c.k}">${thumb(c)}<span>${c.name}</span><small>${fmt(c.w)} × ${fmt(c.d)}</small></button>`).join('')}</div>`).join('')||'<p class="dim" style="margin-top:12px">No match. Use “Custom box” under Fixtures and type in any size.</p>'}
-function grouped(){const m=new Map();P.items.forEach(o=>{const k=[o.name,o.w,o.d,o.h].join('|');m.has(k)?m.get(k).n++:m.set(k,{...o,n:1})});return[...m.values()]}
+function grouped(){const m=new Map();P.items.forEach(o=>{const k=[o.name,o.w,o.d,o.h,o.m,o.t].join('|');m.has(k)?m.get(k).n++:m.set(k,{...o,n:1})});return[...m.values()]}
 let paneKey='',seenSel='';
 function side(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));const f=document.activeElement&&document.activeElement.id;inspector();const k=tab+U()+(tab==='items'?'':last+JSON.stringify(sel));if(k!==paneKey){paneKey=k;pane()}const s=JSON.stringify(sel);if(s!==seenSel){seenSel=s;if(sel)$('scroll').scrollTop=0}if(f&&$(f)&&document.activeElement.id!==f)$(f).focus()}
 function refresh(){if(document.activeElement!==$('pname'))$('pname').value=P.name;$('undo').disabled=!undo.length;$('redo').disabled=!redo.length;$('units').value=U();side();render();hint();if(is3)build3()}
@@ -396,6 +402,7 @@ $('side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  if(d.add&&!b.dragged)addItem(d.add);
  if(d.op){const t=op(d.op),n={id:uid(),k:t.k,w:t.w,flip:0,out:0,pos:0};const r=(o&&sel.t==='room')?o:o&&sel.t==='open'?P.rooms.find(r=>r.id===o.room):P.rooms[0];let ok=false;for(const mid of[1,0])r.pts.forEach((_,i)=>{if(ok)return;const E=edge(r,i),used=P.opens.filter(x=>x.room===r.id&&x.edge===i);for(let j=0;j<(mid?1:60)&&!ok;j++){const p=mid?(E.l-n.w)/2:j*20;if(p<0)continue;if(p+n.w<=E.l&&!used.some(x=>p<x.pos+x.w&&x.pos<p+n.w)){n.pos=rnd(p);n.room=r.id;n.edge=i;ok=true}}});if(ok){P.opens.push(n);sel={t:'open',id:n.id};commit()}else flash('No wall has enough free space for that')}
  if(d.pick){sel={t:d.pick,id:d.id};refresh()}
+ if(d.hand)hand(o,+d.hand);
  if(d.floor){o.floor=d.floor;commit()}
  if(d.tpl){const[w,h,f,its]=TPL[d.tpl],[r,x,y]=addRoom(rect(0,0,w,h),d.tpl,f);its.forEach(i=>P.items.push(mk(i[0],i[1]+x,i[2]+y,i[3]||0)));P.opens.push({id:uid(),k:'door',room:r.id,edge:1,pos:Math.max(0,h-100),w:76,flip:0,out:1});fit();commit()}
  switch(d.a){case'rot':turn(90);break;case'dup':dup();break;case'del':del();break;case'flip':o.flip^=1;commit();break;case'out':o.out^=1;commit();break;case'cleart':P.tapes=[];sel=null;commit();break;
@@ -410,22 +417,23 @@ $('side').addEventListener('change',e=>{const i=e.target,o=find(sel),v=parse(i.v
  if(i.id==='in'||i.id==='rn')o.name=i.value.trim()||o.name;else if(i.id==='ic')o.c=i.value;else if(i.id==='ia'){const a=parseFloat(i.value);if(isFinite(a))o.a=((a%360)+360)%360}
  else if(!good)flash('Try a size like '+(U()==='ft'?`6' 3"`:U()==='m'?'1.90':'190'));
  else if(i.dataset.wall){const k=+i.dataset.wall,E=edge(o,k),d=v-E.l,n=o.pts.length;(n===3?[k+1]:[k+1,k+2]).forEach(j=>{const p=o.pts[j%n];o.pts[j%n]=[R(p[0]+E.u[0]*d),R(p[1]+E.u[1]*d)]});tidy();fit()}
- else{const m={iw:'w',id:'d',ih:'h',ie:'e',ow:'w',opos:'pos'}[i.id];if(m)o[m]=R(m==='h'?Math.min(v,500):m==='e'?Math.min(v,400):Math.min(v,2000));if(sel.t==='open')tidy()}
+ else{const m={iw:'w',id:'d',ih:'h',it:'t',ie:'e',ow:'w',opos:'pos'}[i.id];if(m)o[m]=R(m==='h'?Math.min(v,500):m==='e'?Math.min(v,400):Math.min(v,2000));if(sel.t==='open')tidy()}
  commit()});
 /* drag a tile onto the plan with a mouse */
 $('side').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-add]');if(!b||e.pointerType!=='mouse'||is3)return;b.dragged=false;const mv=v=>{const r=svg.getBoundingClientRect(),inn=v.clientX>r.left&&v.clientY>r.top&&v.clientX<r.right&&v.clientY<r.bottom;if(!b.dragged&&inn){b.dragged=true;b.o=mk(b.dataset.add,...at(v));P.items.push(b.o);sel={t:'item',id:b.o.id}}if(b.dragged){[b.o.x,b.o.y]=at(v);snapItem(b.o);render()}},end=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',end);if(b.dragged){commit();setTimeout(()=>b.dragged=false)}};addEventListener('pointermove',mv);addEventListener('pointerup',end)});
 
 /* ---------- 3D ---------- */
-function boxes(o){const w=o.w,d=o.d,h=o.h,c=o.c,s=cat(o.k).s,lt=shade(c,.3),dk=shade(c,-.3),B=-d/2,F=d/2,L=-w/2,b=(x,y,z,a,t,e,f=c,k='b')=>[x,y,z,a,t,e,f,k];/* centre x, base y, centre z, width, height, depth */
+function boxes(o){const g=solid(o);return o.m?g.map(b=>[-b[0],...b.slice(1)]):g}
+function solid(o){const w=o.w,d=o.d,h=o.h,c=o.c,s=cat(o.k).s,lt=shade(c,.3),dk=shade(c,-.3),B=-d/2,F=d/2,L=-w/2,b=(x,y,z,a,t,e,f=c,k='b')=>[x,y,z,a,t,e,f,k];/* centre x, base y, centre z, width, height, depth */
  const legs=(W,D,t,x=0,z=0,f=dk)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>b(x+i*(W/2-4),0,z+j*(D/2-4),5,t,5,f));
  const chair=(x,z,back)=>[b(x,42,z,42,5,42,lt),b(x+back[0]*19,47,z+back[1]*19,back[0]?4:42,43,back[0]?42:4,lt),...legs(42,42,42,x,z)];
  const top=(W,D,x=0,z=0)=>[b(x,h-4,z,W,4,D),...legs(W,D,h-4,x,z)];
  const bed=(y,t)=>[b(0,y,0,w,t*.5,d,dk),b(0,y+t*.5,0,w-3,t*.5,d-3,'#ffffff'),b(0,y+t*.55,d*.17,w,t*.5,d*.66),b(0,y+t,B+26,w*.8,9,32,'#f4f1ea')];
  switch(s){
  case'sofa':{const a=Math.min(18,w*.16);return[b(0,6,0,w,h*.42-6,d),b(0,h*.42,F-(d-22)/2,w-2*a,h*.1,d-24,lt),b(0,h*.4,B+11,w,h*.6,22),b(L+a/2,h*.4,0,a,h*.25,d),b(-L-a/2,h*.4,0,a,h*.25,d)]}
- case'corner':{const t=Math.min(90,w*.45,d*.5);return[b(0,6,B+t/2,w,h*.4,t),b(L+t/2,6,t/2,t,h*.4,d-t),b(0,h*.45,B+11,w,h*.55,22),b(L+11,h*.45,0,22,h*.55,d),b(11,h*.45,B+t/2+10,w-24,7,t-24,lt),b(L+t/2+10,h*.45,t/2,t-24,7,d-t-4,lt)]}
+ case'corner':{const t=arm(o);return[b(0,6,B+t/2,w,h*.4,t),b(L+t/2,6,t/2,t,h*.4,d-t),b(0,h*.45,B+11,w,h*.55,22),b(L+11,h*.45,0,22,h*.55,d),b(11,h*.45,B+t/2+10,w-24,7,t-24,lt),b(L+t/2+10,h*.45,t/2,t-24,7,d-t-4,lt)]}
  case'table':case'desk':return[...top(w,d),...(s==='desk'?[b(0,h+8,B+12,52,30,3,'#2f3136'),b(0,h,B+12,16,8,10,'#2f3136')]:[])];
- case'ldesk':return[b(0,h-4,B+30,w,4,60),b(L+30,h-4,30,60,4,d-60),...legs(w,60,h-4,0,B+30),...legs(60,d,h-4,L+30,0)];
+ case'ldesk':{const t=arm(o);return[b(0,h-4,B+t/2,w,4,t),b(L+t/2,h-4,t/2,t,4,d-t),...legs(w,t,h-4,0,B+t/2),...legs(t,d,h-4,L+t/2,0)]}
  case'round':return[b(0,h-5,0,w,5,d,c,'c'),b(0,0,0,8,h-5,8,dk,'c'),b(0,0,0,w*.5,3,d*.5,dk,'c')];
  case'diner':return[b(0,h-4,0,w-76,4,d-76,c,'c'),b(0,0,0,10,h-4,10,dk,'c'),...chair(0,B+23,[0,-1]),...chair(0,F-23,[0,1]),...chair(L+23,0,[-1,0]),...chair(-L-23,0,[1,0])];
  case'dine4':case'dine6':return[...top(w,d-84),...(s==='dine4'?[-.25,.25]:[-.31,0,.31]).flatMap(i=>[...chair(i*w,B+23,[0,-1]),...chair(i*w,F-23,[0,1])])];
@@ -519,7 +527,7 @@ $('units').onchange=e=>{store.units=e.target.value;save();refresh()};
 $('pname').onchange=e=>{P.name=e.target.value.trim()||P.name;e.target.value=P.name;commit()};
 addEventListener('keydown',e=>{if($('dlg').open||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey,o=find(sel);
  if(c&&k==='z'){e.preventDefault();e.shiftKey?step(redo,undo):step(undo,redo)}else if(c&&k==='y'){e.preventDefault();step(redo,undo)}else if(c&&k==='d'){e.preventDefault();dup()}else if(c)return;
- else if(k==='delete'||k==='backspace'){if(mode==='draw'&&draft.length){draft.pop();$('done').hidden=draft.length<3;render()}else del()}else if(k==='r')turn(e.shiftKey?-90:90);else if(k==='escape'){sel=null;setMode('sel')}else if(k==='enter'&&mode==='draw'&&draft.length>2){e.preventDefault();finish()}
+ else if(k==='delete'||k==='backspace'){if(mode==='draw'&&draft.length){draft.pop();$('done').hidden=draft.length<3;render()}else del()}else if(k==='r')turn(e.shiftKey?-90:90);else if(k==='f'&&o&&sel.t==='item')hand(o,o.m?0:1);else if(k==='escape'){sel=null;setMode('sel')}else if(k==='enter'&&mode==='draw'&&draft.length>2){e.preventDefault();finish()}
  else if(o&&sel.t==='item'&&k.startsWith('arrow')&&!document.activeElement.closest('#side')){e.preventDefault();const s=e.shiftKey?10:1;o.x+=k==='arrowleft'?-s:k==='arrowright'?s:0;o.y+=k==='arrowup'?-s:k==='arrowdown'?s:0;commit()}});
 let W0=0;const ro=new ResizeObserver(()=>{const w=svg.clientWidth;if(!w)return;if(Math.abs(w-W0)>40){W0=w;fit()}render();paint3()});ro.observe($('stage'));
 const th=()=>{render();if(is3)build3()};const mo=new MutationObserver(th);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',th);
